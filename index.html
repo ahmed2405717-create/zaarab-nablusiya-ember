@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زعرب | للكنافة النابلسية</title>
+<meta name="description" content="زعرب للكنافة النابلسية — كنافة نابلسية طازة كل يوم، بقلاوة، جلاش بالقشطة، ونمورة. الأسعار من المنيو، والطلب على واتساب، والدفع كاش عند الاستلام.">
+<meta name="theme-color" content="#0A0705">
+<meta property="og:type" content="website">
+<meta property="og:title" content="زعرب | للكنافة النابلسية">
+<meta property="og:description" content="كنافة نابلسية طازة كل يوم. اطلب على واتساب، والدفع كاش عند الاستلام.">
+<meta property="og:image" content="1-hero-kunafa.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230A0705'/%3E%3Ctext x='32' y='46' font-family='serif' font-size='38' font-weight='700' text-anchor='middle' fill='%23D8A657'%3E%D8%B2%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Almarai:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0705; --bg2:#120C09; --ink:#F3E7D6; --muted:#9C8B7A;
+  --ember:#C8451F; --brass:#D8A657; --line:rgba(243,231,214,.14);
+  --r:18px; --wrap:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Almarai',system-ui,sans-serif;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,.disp{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;line-height:1.2;margin:0}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:8px}
+.wrap{width:min(100% - 32px,var(--wrap));margin-inline:auto}
+
+/* header */
+.head{position:fixed;inset-inline:0;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;
+  padding:14px 18px;background:linear-gradient(180deg,rgba(10,7,5,.92),rgba(10,7,5,0));backdrop-filter:blur(6px)}
+.brand{font-family:'Aref Ruqaa',serif;font-size:24px;letter-spacing:.01em}
+.brand small{display:block;font-family:'Almarai';font-size:10px;color:var(--muted);letter-spacing:.22em;margin-top:-4px}
+.head nav{display:flex;gap:18px;font-size:14px;color:var(--muted)}
+.head nav a:hover{color:var(--ink)}
+
+/* HERO — pinned scroll film */
+.track{height:340vh;position:relative}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 50% at 50% 45%,#1B0F08 0%,var(--bg) 70%)}
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px}
+.layer{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity;transform-style:preserve-3d}
+.tray img,.cheese img{width:min(78vmin,660px);height:min(78vmin,660px);object-fit:cover;border-radius:50%;
+  box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 1px rgba(216,166,87,.25) inset}
+.tray{transform-origin:34% 28%}
+.cheese{mix-blend-mode:screen;opacity:.55;filter:saturate(1.25) contrast(1.1)}
+.cheese img{border-radius:0;box-shadow:none;mask-image:radial-gradient(closest-side,#000 35%,transparent 78%);
+  -webkit-mask-image:radial-gradient(closest-side,#000 35%,transparent 78%)}
+.glow{position:absolute;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(200,69,31,.35),rgba(216,166,87,.12) 45%,transparent 72%);opacity:.2}
+.shadow{position:absolute;width:min(70vmin,560px);height:80px;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(24px);opacity:.5}
+.burst{opacity:0;pointer-events:none}
+.burst svg{position:absolute;inset:0;width:100%;height:100%}
+.burst .p{position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:2px;background:var(--brass);
+  box-shadow:0 0 12px rgba(216,166,87,.7);transform:translate(-50%,-50%)}
+.burst .p.g{background:#7FA05A}
+.burst .p.s{width:14px;height:2px;border-radius:2px;background:#E9C79A}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(0,0,0,.85) 100%)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='.55'/></svg>")}
+
+.hero-copy{position:absolute;inset-inline:0;bottom:16vh;text-align:center;padding-inline:18px;z-index:5;pointer-events:none}
+.hero-copy h1{font-size:clamp(44px,13vw,120px);letter-spacing:-.01em;text-shadow:0 12px 40px rgba(0,0,0,.8)}
+.hero-copy h1 em{font-style:normal;color:var(--brass)}
+.hero-copy p{margin:10px 0 0;color:var(--muted);font-size:clamp(13px,3.4vw,17px)}
+.hint{position:absolute;bottom:4vh;inset-inline:0;text-align:center;color:var(--muted);font-size:12px;letter-spacing:.2em;z-index:5}
+.hint span{display:block;width:1px;height:38px;margin:10px auto 0;background:linear-gradient(var(--brass),transparent)}
+
+/* menu */
+.section{padding:74px 0 40px;background:linear-gradient(180deg,var(--bg),var(--bg2))}
+.eyebrow{color:var(--brass);font-size:12px;letter-spacing:.32em;margin:0 0 10px}
+.sec-title{font-size:clamp(30px,8vw,54px)}
+.menu-card{margin-top:28px;background:rgba(18,12,9,.9);border:1px solid var(--line);border-radius:var(--r);padding:8px 20px 20px;
+  box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.menu-list{list-style:none;margin:0;padding:0}
+.menu-list li+li{border-top:1px solid var(--line)}
+.menu-list a{display:flex;align-items:baseline;gap:10px;padding:15px 0;transition:padding .25s ease,color .25s}
+.menu-list a:hover{padding-inline-start:8px;color:var(--brass)}
+.menu-list .nm{font-family:'Aref Ruqaa',serif;font-size:clamp(19px,5vw,26px);white-space:nowrap}
+.menu-list .dots{flex:1;border-bottom:1px dotted rgba(243,231,214,.28);transform:translateY(-5px)}
+.menu-list .pr{font-variant-numeric:tabular-nums;font-size:15px;color:var(--brass);white-space:nowrap}
+.menu-list .pr small{color:var(--muted);font-size:11px;margin-inline-end:4px}
+.menu-note{color:var(--muted);font-size:12.5px;margin-top:14px}
+
+/* branches */
+.branches{display:grid;gap:14px;margin-top:22px}
+@media(min-width:760px){.branches{grid-template-columns:1fr 1fr}}
+.branch{border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;background:rgba(18,12,9,.7)}
+.branch b{display:block;font-family:'Aref Ruqaa',serif;font-size:20px;margin-bottom:4px}
+.branch p{margin:0;color:var(--muted);font-size:14px}
+.branch a{display:inline-block;margin-top:10px;color:var(--brass);font-size:14px}
+
+/* floating */
+.float{position:fixed;inset-inline:0;bottom:20px;display:flex;justify-content:center;z-index:70;pointer-events:none}
+.float a{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;
+  background:linear-gradient(135deg,var(--ember),#8E2A12);color:#fff;font-weight:700;font-size:15px;
+  box-shadow:0 16px 40px rgba(200,69,31,.45),0 0 0 1px rgba(255,255,255,.08) inset;transition:transform .2s}
+.float a:hover{transform:translateY(-2px)}
+.float svg{width:16px;height:16px}
+
+/* items page */
+.page-head{padding:104px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--line);color:var(--muted);font-size:13.5px}
+.chip[aria-pressed="true"]{background:var(--brass);color:#1A120A;border-color:var(--brass);font-weight:700}
+.item{display:grid;gap:0;margin:18px 0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:rgba(18,12,9,.85)}
+.item figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden}
+.item figure img{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) contrast(1.05)}
+.item figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,7,5,.92))}
+.item .body{padding:16px 18px 20px}
+.item h3{font-size:clamp(22px,6vw,30px)}
+.item p{color:var(--muted);font-size:14px;margin:6px 0 14px}
+.sizes{display:flex;gap:8px;flex-wrap:wrap}
+.size{border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:2px;min-width:74px}
+.size small{font-size:12px;color:var(--brass)}
+.size[aria-pressed="true"]{border-color:var(--brass);background:rgba(216,166,87,.12);color:var(--ink)}
+.item-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.btn-add{padding:11px 20px;border-radius:12px;background:var(--ember);color:#fff;font-weight:700;font-size:14px}
+.btn-add.done{background:#2C5A34}
+@media(min-width:820px){
+  .item{grid-template-columns:360px 1fr}
+  .item figure{aspect-ratio:auto;height:100%}
+  .item figure::after{background:linear-gradient(270deg,transparent 40%,rgba(10,7,5,.95))}
+}
+
+/* cart bar */
+.cartbar{position:fixed;inset-inline:0;bottom:0;z-index:75;padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+  background:rgba(10,7,5,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);transform:translateY(110%);transition:transform .3s}
+.cartbar.on{transform:none}
+.cartbar .in{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:var(--wrap);margin-inline:auto}
+.cartbar b{font-size:16px}
+.cartbar .go{padding:12px 22px;border-radius:12px;background:var(--brass);color:#1A120A;font-weight:800;font-size:14px}
+
+/* order */
+.form{margin-top:22px;display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:18px;background:rgba(18,12,9,.85)}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line .nm{font-family:'Aref Ruqaa',serif;font-size:19px}
+.line .sz{color:var(--muted);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);font-size:16px;line-height:1}
+.qty span{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.rm{color:var(--muted);font-size:12px;text-decoration:underline}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.total b{font-size:22px;color:var(--brass)}
+.seg{display:flex;gap:8px;margin-bottom:6px}
+.seg button{flex:1;padding:11px;border-radius:12px;border:1px solid var(--line);color:var(--muted);font-size:14px}
+.seg button[aria-pressed="true"]{border-color:var(--brass);background:rgba(216,166,87,.12);color:var(--ink);font-weight:700}
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px}
+input.f,select.f,textarea.f{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);
+  background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:15px}
+input.f:focus,select.f:focus,textarea.f:focus{outline:none;border-color:var(--brass)}
+textarea.f{min-height:76px;resize:vertical}
+.primary{width:100%;padding:16px;border-radius:14px;background:linear-gradient(135deg,var(--ember),#8E2A12);color:#fff;
+  font-weight:800;font-size:16px;margin-top:6px;box-shadow:0 16px 40px rgba(200,69,31,.35)}
+.ghost{display:block;text-align:center;margin-top:12px;color:var(--brass);font-size:14px}
+.err{color:#F08A6A;font-size:13px;margin-top:8px}
+.empty{color:var(--muted);text-align:center;padding:26px 0}
+.empty a{color:var(--brass);text-decoration:underline}
+.foot{padding:40px 0 90px;color:var(--muted);font-size:12.5px;text-align:center}
+
+@media(prefers-reduced-motion:reduce){
+  .track{height:auto}
+  .pin{position:relative;height:78vh}
+  html{scroll-behavior:auto}
+}
+
+.view{display:none}
+.view.active{display:block}
+</style>
+</head>
+<body>
+<header class="head">
+  <a class="brand" href="#home">زعرب<small>للكنافة النابلسية</small></a>
+  <nav><a href="#items">الأصناف</a><a href="#order">اطلب</a></nav>
+</header>
+<main>
+<section class="view" id="view-home">
+  <div class="track" data-track aria-label="كنافة نابلسية">
+    <div class="pin">
+      <div class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="layer cheese" aria-hidden="true"><img src="1-hero-kunafa.webp" alt=""></div>
+        <div class="layer tray"><img src="1-hero-kunafa.webp" alt="صينية كنافة نابلسية طازة عليها فستق مفروم" width="900" height="900"></div>
+        <div class="layer burst" aria-hidden="true"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M50 50 C42 40 38 34 30 26" stroke="#E9C79A" stroke-width=".5" fill="none" opacity=".8"/>
+          <path d="M50 50 C58 41 63 35 72 28" stroke="#E9C79A" stroke-width=".4" fill="none" opacity=".7"/>
+          <path d="M50 50 C45 60 40 66 33 74" stroke="#E9C79A" stroke-width=".45" fill="none" opacity=".65"/>
+          <path d="M50 50 C57 58 62 64 70 72" stroke="#E9C79A" stroke-width=".35" fill="none" opacity=".6"/>
+        </svg></div>
+        <div class="shadow" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="grain" aria-hidden="true"></div>
+      </div>
+      <div class="hero-copy">
+        <h1>نابلسية <em>على الأصول</em></h1>
+        <p>شعر كنافة ناعم وجبنة عكاوي، سخنة من الصينية على طول.</p>
+      </div>
+      <div class="hint" aria-hidden="true">انزل شوية<span></span></div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="wrap">
+      <p class="eyebrow">المنيو</p>
+      <h2 class="sec-title">من المنيو</h2>
+      <div class="menu-card">
+        <ul class="menu-list" data-menu></ul>
+        <p class="menu-note">السعر بيختلف حسب المقاس. اضغط على أي صنف تشوف المقاسات كلها.</p>
+      </div>
+      <h2 class="sec-title" style="margin-top:54px;font-size:clamp(24px,6vw,34px)">الفروع</h2>
+      <div class="branches" data-branches></div>
+      <p class="menu-note">الطلب على واتساب <a data-phone href="tel:01010205071" style="color:var(--brass)">01010205071</a> — الدفع كاش عند الاستلام.</p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-items">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">الأصناف</p>
+      <h1 class="sec-title">اختار اللي على مزاجك</h1>
+      <div class="chips" data-filters role="group" aria-label="تصفية الأصناف"></div>
+    </div>
+    <div data-items></div>
+  </div>
+</section>
+
+<section class="view" id="view-order">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow">الطلب</p>
+      <h1 class="sec-title">طلبك</h1>
+    </div>
+    <div class="card" data-cart></div>
+    <form class="form" data-form novalidate>
+      <div class="card">
+        <div class="seg" data-seg role="group" aria-label="طريقة الاستلام">
+          <button type="button" data-mode="delivery" aria-pressed="true">توصيل</button>
+          <button type="button" data-mode="pickup" aria-pressed="false">استلام من الفرع</button>
+        </div>
+        <label class="f" for="f-name">الاسم</label>
+        <input class="f" id="f-name" name="name" type="text" autocomplete="name" placeholder="اسمك بالكامل" required>
+        <label class="f" for="f-phone">الموبايل</label>
+        <input class="f" id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" required>
+        <label class="f" for="f-branch">الفرع</label>
+        <select class="f" id="f-branch" data-branch name="branch"></select>
+        <div data-addr>
+          <label class="f" for="f-addr">العنوان</label>
+          <input class="f" id="f-addr" name="address" type="text" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور، علامة مميزة">
+        </div>
+        <label class="f" for="f-notes">ملاحظات</label>
+        <textarea class="f" id="f-notes" name="notes" placeholder="أي حاجة تحب تقولها للمحل"></textarea>
+        <p class="err" data-err role="alert"></p>
+        <button class="primary" type="submit">ابعت الطلب على واتساب</button>
+        <a class="ghost" href="tel:01010205071">أو اتصل بالمحل: <span data-phone>01010205071</span></a>
+      </div>
+    </form>
+    <p class="menu-note">الدفع كاش عند الاستلام. الطلب بيتبعت على واتساب المحل ويترد عليك للتأكيد.</p>
+  </div>
+</section>
+</main>
+
+<div class="cartbar" data-cartbar>
+  <div class="in">
+    <div><b data-cart-count>0 صنف</b> · <span data-cart-total style="color:var(--brass)">0 ج</span></div>
+    <a class="go" href="#order">كمّل الطلب</a>
+  </div>
+</div>
+
+<div class="float"><a href="#items">شوف الأصناف
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+</a></div>
+
+<footer class="foot wrap">زعرب للكنافة النابلسية — العريش والشيخ زويد</footer>
+<script>
+/* زعرب — بيانات الأصناف والأسعار من منيو المحل */
+window.ZAARAB = {
+  brand: 'زعرب',
+  brandSub: 'للكنافة النابلسية',
+  phoneLocal: '01010205071',
+  phoneIntl: '201010205071',
+  branches: [
+    { name: 'فرع المساعيد', address: 'شارع البحر، أمام مسجد الخير والبركة' },
+    { name: 'فرع الشيخ زويد', address: 'الطريق الدولي، بجوار أسواق أبو علي ومخبز الصعيدي' }
+  ],
+  sizes: {
+    small:   { label: 'طبق صغير', short: 'صغير' },
+    large:   { label: 'طبق كبير', short: 'كبير' },
+    quarter: { label: 'ربع كيلو',  short: 'ربع' },
+    half:    { label: 'نص كيلو',   short: 'نص' },
+    kilo:    { label: 'كيلو',      short: 'كيلو' }
+  },
+  sizeOrder: ['small', 'large', 'quarter', 'half', 'kilo'],
+  categories: [
+    { id: 'all',     label: 'الكل' },
+    { id: 'kunafa',  label: 'كنافة' },
+    { id: 'baklava', label: 'بقلاوة' },
+    { id: 'qishta',  label: 'بالقشطة' },
+    { id: 'namoura', label: 'نمورة' }
+  ],
+  items: [
+    { slug: 'kunafa-nabulsi', name: 'كنافة نابلسية', cat: 'kunafa', img: '1-hero-kunafa.webp',
+      alt: 'صينية كنافة نابلسية برتقالي وعليها فستق', desc: 'شعر كنافة ناعم وجبنة عكاوي مطاطية، بتطلع سخنة على الصينية بالسمنة والقشطة.',
+      prices: { small: 40, large: 60, quarter: 95, half: 190, kilo: 380 } },
+    { slug: 'kunafa-arabia', name: 'كنافة عربية بالجوز', cat: 'kunafa', img: '2-kunafa-arabia.webp',
+      alt: 'كنافة عربية محمصة مرشوشة مكسرات', desc: 'كنافة عربية محمصة، محشية جوز مجروش وسمنة، تقيلة ومقرمشة.',
+      prices: { small: 40, large: 60, quarter: 95, half: 190, kilo: 380 } },
+    { slug: 'baklava-asabea', name: 'بقلاوة أصابع سوداني ومكسرات', cat: 'baklava', img: '3-baklava.webp',
+      alt: 'أصابع بقلاوة محشية مكسرات', desc: 'أصابع بقلاوة رقيقة، محشية سوداني ومكسرات، ومشربة شربات.',
+      prices: { small: 40, quarter: 60, half: 125, kilo: 250 } },
+    { slug: 'gulash-qishta', name: 'جلاش بالقشطة', cat: 'qishta', img: '5-gulash.webp',
+      alt: 'جلاش رقيق بالقشطة', desc: 'جلاش رقيق محشو قشطة طازة، طري من جوه ومقرمش من برة.',
+      prices: { small: 40, quarter: 60, half: 125, kilo: 250 } },
+    { slug: 'burma-qishta', name: 'بورما بالقشطة', cat: 'qishta', img: '5-gulash.webp',
+      alt: 'بورما ملفوفة بالقشطة', desc: 'بورما ملفوفة بالقشطة، سودة من برة بالقشطة الطازة.',
+      prices: { quarter: 45, half: 90, kilo: 180 } },
+    { slug: 'asawer-esh-belbul', name: 'أساور عش بلبل لوز', cat: 'baklava', img: '3-baklava.webp',
+      alt: 'أساور عش البلبل باللوز', desc: 'أساور عش البلبل باللوز، مشربة شربات ومقرمشة.',
+      prices: { small: 40, large: 60, quarter: 100, half: 200, kilo: 400 } },
+    { slug: 'asawer-nutella', name: 'أساور الست بقلاوة نوتيلا', cat: 'baklava', img: '3-baklava.webp',
+      alt: 'أساور بقلاوة محشية نوتيلا', desc: 'أساور بقلاوة محشية نوتيلا، للي بيحبوا الشوكولاتة.',
+      prices: { small: 40, quarter: 60, half: 125, kilo: 250 } },
+    { slug: 'namoura', name: 'نمورة بالقرفة', cat: 'namoura', img: '4-namoura.webp',
+      alt: 'نمورة سميد مرشوشة جوز هند', desc: 'نمورة سميد بالقرفة، مرشوشة جوز هند ومشربة شربات.',
+      prices: { small: 40, quarter: 60, half: 125, kilo: 250 } }
+  ]
+};
+
+/* زعرب — محرك الموقع */
+(function () {
+  var Z = window.ZAARAB;
+  var CART = 'zaarab-ember-cart-v1';
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var easeInOut = function (t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+  var easeOut = function (t) { return 1 - Math.pow(1 - t, 3); };
+  var money = function (n) { return n + ' ج'; };
+
+  function itemBySlug(s) { for (var i = 0; i < Z.items.length; i++) if (Z.items[i].slug === s) return Z.items[i]; return null; }
+  function sizesOf(it) { return Z.sizeOrder.filter(function (s) { return it.prices[s] != null; }); }
+  function minPrice(it) { var m = Infinity; for (var k in it.prices) if (it.prices[k] < m) m = it.prices[k]; return m; }
+
+  /* ---------- السلة ---------- */
+  function readCart() {
+    try { var a = JSON.parse(localStorage.getItem(CART) || '[]'); return Array.isArray(a) ? a.filter(function (l) { return itemBySlug(l.slug) && l.qty > 0; }) : []; }
+    catch (e) { return []; }
+  }
+  function writeCart(l) { try { localStorage.setItem(CART, JSON.stringify(l)); } catch (e) {} paint(); }
+  function addLine(slug, size, qty) {
+    var l = readCart(), f = null;
+    for (var i = 0; i < l.length; i++) if (l[i].slug === slug && l[i].size === size) f = l[i];
+    if (f) f.qty += qty || 1; else l.push({ slug: slug, size: size, qty: qty || 1 });
+    writeCart(l);
+  }
+  function cartCount() { return readCart().reduce(function (a, l) { return a + l.qty; }, 0); }
+  function cartTotal() { return readCart().reduce(function (a, l) { var it = itemBySlug(l.slug); return a + (it ? it.prices[l.size] * l.qty : 0); }, 0); }
+  function paint() {
+    var bar = $('[data-cartbar]');
+    if (!bar) return;
+    var n = cartCount();
+    bar.classList.toggle('on', n > 0);
+    var c = $('[data-cart-count]', bar); if (c) c.textContent = n + ' صنف';
+    var t = $('[data-cart-total]', bar); if (t) t.textContent = money(cartTotal());
+  }
+
+  /* ---------- الهوم: منيو ---------- */
+  function renderMenu() {
+    var host = $('[data-menu]');
+    if (!host) return;
+    host.innerHTML = Z.items.map(function (it) {
+      return '<li><a href="items.html#' + it.slug + '">' +
+        '<span class="nm">' + it.name + '</span><span class="dots" aria-hidden="true"></span>' +
+        '<span class="pr"><small>من</small>' + minPrice(it) + ' ج</span></a></li>';
+    }).join('');
+    var b = $('[data-branches]');
+    if (b) b.innerHTML = Z.branches.map(function (x) {
+      return '<div class="branch"><b>' + x.name + '</b><p>' + x.address + '</p></div>';
+    }).join('');
+    $$('[data-phone]').forEach(function (el) { el.textContent = Z.phoneLocal; el.setAttribute('href', 'tel:' + Z.phoneLocal); });
+  }
+
+  /* ---------- الهيرو: فيلم سكرول ---------- */
+  function hero() {
+    var track = $('[data-track]');
+    if (!track) return;
+    var tray = $('.tray', track), cheese = $('.cheese', track), burst = $('.burst', track),
+        glow = $('.glow', track), shadow = $('.shadow', track), copy = $('.hero-copy', track), hint = $('.hint', track);
+    var parts = $$('.p', burst);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { if (burst) burst.style.opacity = 0; return; }
+
+    var target = 0, cur = 0, ticking = false;
+    function measure() {
+      var r = track.getBoundingClientRect();
+      var total = track.offsetHeight - window.innerHeight;
+      target = clamp(-r.top / (total || 1), 0, 1);
+      if (!ticking) { ticking = true; requestAnimationFrame(loop); }
+    }
+    function loop() {
+      cur = lerp(cur, target, 0.14);
+      if (Math.abs(cur - target) < 0.0004) cur = target;
+      frame(cur);
+      if (cur !== target) requestAnimationFrame(loop); else ticking = false;
+    }
+    function frame(p) {
+      /* beat 1 — dolly in: 0 → .45 */
+      var t1 = easeInOut(clamp(p / .45, 0, 1));
+      /* beat 2 — float: .45 → .72 */
+      var t2 = clamp((p - .45) / .27, 0, 1);
+      /* beat 3 — burst: .72 → 1 */
+      var t3 = clamp((p - .72) / .28, 0, 1);
+
+      var scale = lerp(2.55, 1, t1);
+      var tx = lerp(16, 0, t1), ty = lerp(13, 0, t1);
+      var lift = -4 * t2, pull = lerp(1, .88, t2);
+
+      /* explosion part of beat 3 */
+      var rec = clamp(t3 / .78, 0, 1);
+      var back = clamp((t3 - .94) / .06, 0, 1);
+      var exScale = lerp(1, .55, easeOut(rec));
+      var exOp = lerp(1, .28, rec);
+      if (back > 0) { exScale = lerp(.55, 1, easeOut(back)); exOp = lerp(.28, 1, easeOut(back)); }
+
+      var s = scale * pull * exScale;
+      tray.style.transform = 'translate3d(' + tx + '%,' + (ty + lift) + '%,0) scale(' + s + ')';
+      tray.style.opacity = exOp;
+      cheese.style.transform = 'translate3d(' + (tx * 1.2) + '%,' + (ty * 1.2) + '%,0) scale(' + (lerp(3.3, 1.08, t1) * pull * exScale) + ')';
+      cheese.style.opacity = String(lerp(.6, .12, t1) * exOp);
+
+      glow.style.transform = 'scale(' + lerp(.85, 1.35, t2) + ')';
+      glow.style.opacity = String(lerp(.18, .6, t2) * (1 - .6 * rec) + .35 * back);
+
+      shadow.style.transform = 'translateY(' + lerp(26, 70, t2) + 'vh) scale(' + lerp(1, 1.25, t2) + ')';
+      shadow.style.opacity = String(lerp(.5, .18, t2));
+
+      var b = easeOut(clamp(t3 / .7, 0, 1));
+      burst.style.opacity = String(clamp(b * 1.15, 0, 1) * (1 - back));
+      var bs = lerp(.35, 2.05, b);
+      burst.style.transform = 'scale(' + bs + ')';
+      parts.forEach(function (el, i) {
+        var ax = parseFloat(el.getAttribute('data-x')), ay = parseFloat(el.getAttribute('data-y'));
+        var rot = parseFloat(el.getAttribute('data-r'));
+        el.style.transform = 'translate(calc(-50% + ' + (ax * b * 46) + 'vmin), calc(-50% + ' + (ay * b * 46) + 'vmin)) rotate(' + (rot * b) + 'deg) scale(' + lerp(.6, 1.5, b) + ')';
+      });
+
+      copy.style.opacity = String(clamp(1 - p / .18, 0, 1));
+      copy.style.transform = 'translateY(' + (-p * 60) + 'px)';
+      hint.style.opacity = String(clamp(1 - p / .1, 0, 1));
+    }
+    function seed() {
+      if (!burst || parts.length) return;
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < 34; i++) {
+        var a = (i / 34) * Math.PI * 2 + (i % 3) * .12;
+        var sp = .55 + (i % 5) * .12;
+        var el = document.createElement('i');
+        el.className = 'p' + (i % 4 === 0 ? ' g' : (i % 3 === 0 ? ' s' : ''));
+        el.setAttribute('data-x', (Math.cos(a) * sp).toFixed(3));
+        el.setAttribute('data-y', (Math.sin(a) * sp).toFixed(3));
+        el.setAttribute('data-r', String((i % 2 ? 1 : -1) * (120 + i * 7)));
+        frag.appendChild(el);
+      }
+      burst.appendChild(frag);
+      parts = $$('.p', burst);
+    }
+    seed();
+    frame(0);
+    window.addEventListener('scroll', measure, { passive: true });
+    window.addEventListener('resize', measure);
+    measure();
+  }
+
+  /* ---------- صفحة الأصناف ---------- */
+  function items() {
+    var host = $('[data-items]');
+    if (!host) return;
+    host.innerHTML = Z.items.map(function (it) {
+      var chips = sizesOf(it).map(function (s, i) {
+        return '<button class="size" type="button" data-size="' + s + '" data-price="' + it.prices[s] + '" aria-pressed="' + (i === 0) + '">' +
+          '<span>' + Z.sizes[s].short + '</span><small>' + it.prices[s] + ' ج</small></button>';
+      }).join('');
+      return '<article class="item" id="' + it.slug + '" data-slug="' + it.slug + '" data-cat="' + it.cat + '">' +
+        '<figure><img src="' + it.img + '" alt="' + it.alt + '" loading="lazy" width="900" height="560"></figure>' +
+        '<div class="body"><h3>' + it.name + '</h3><p>' + it.desc + '</p>' +
+        '<div class="sizes" role="group" aria-label="اختار المقاس">' + chips + '</div>' +
+        '<div class="item-foot"><span style="color:var(--brass);font-size:14px">من ' + minPrice(it) + ' ج</span>' +
+        '<button class="btn-add" type="button" data-add>أضف للطلب</button></div></div></article>';
+    }).join('');
+
+    host.addEventListener('click', function (e) {
+      var sz = e.target.closest('.size');
+      if (sz) { $$('.size', sz.parentNode).forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); sz.setAttribute('aria-pressed', 'true'); return; }
+      var add = e.target.closest('[data-add]');
+      if (add) {
+        var card = add.closest('.item');
+        var picked = $('.size[aria-pressed="true"]', card) || $('.size', card);
+        addLine(card.getAttribute('data-slug'), picked.getAttribute('data-size'), 1);
+        add.textContent = 'اتضاف ✓'; add.classList.add('done');
+        setTimeout(function () { add.textContent = 'أضف للطلب'; add.classList.remove('done'); }, 1500);
+      }
+    });
+
+    var chipsHost = $('[data-filters]');
+    if (chipsHost) {
+      chipsHost.innerHTML = Z.categories.map(function (c, i) {
+        return '<button class="chip" type="button" data-cat="' + c.id + '" aria-pressed="' + (i === 0) + '">' + c.label + '</button>';
+      }).join('');
+      chipsHost.addEventListener('click', function (e) {
+        var b = e.target.closest('.chip'); if (!b) return;
+        $$('.chip', chipsHost).forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        var cat = b.getAttribute('data-cat');
+        $$('.item', host).forEach(function (card) { card.style.display = (cat === 'all' || card.getAttribute('data-cat') === cat) ? '' : 'none'; });
+      });
+    }
+    paint();
+  }
+
+  /* ---------- صفحة الطلب ---------- */
+  function order() {
+    var host = $('[data-cart]');
+    if (!host) return;
+    var mode = 'delivery';
+
+    function render() {
+      var l = readCart();
+      if (!l.length) {
+        host.innerHTML = '<div class="empty">السلة لسه فاضية.<br><a href="items.html">اختار من الأصناف</a> الأول.</div>' +
+          '<div class="total"><span>الإجمالي</span><b>' + money(0) + '</b></div>';
+        return;
+      }
+      host.innerHTML = l.map(function (x, i) {
+        var it = itemBySlug(x.slug);
+        return '<div class="line"><div><div class="nm">' + it.name + '</div><div class="sz">' + Z.sizes[x.size].label + ' · ' + it.prices[x.size] + ' ج</div></div>' +
+          '<div class="qty"><button type="button" data-dec="' + i + '" aria-label="قلل">−</button><span>' + x.qty + '</span>' +
+          '<button type="button" data-inc="' + i + '" aria-label="زود">+</button>' +
+          '<button type="button" class="rm" data-rm="' + i + '">شيل</button></div></div>';
+      }).join('') + '<div class="total"><span>الإجمالي</span><b>' + money(cartTotal()) + '</b></div>';
+    }
+    host.addEventListener('click', function (e) {
+      var l = readCart();
+      var inc = e.target.closest('[data-inc]'), dec = e.target.closest('[data-dec]'), rm = e.target.closest('[data-rm]');
+      if (inc) { l[+inc.getAttribute('data-inc')].qty++; writeCart(l); render(); }
+      if (dec) { var i = +dec.getAttribute('data-dec'); l[i].qty--; writeCart(l.filter(function (x) { return x.qty > 0; })); render(); }
+      if (rm) { var j = +rm.getAttribute('data-rm'); l.splice(j, 1); writeCart(l); render(); }
+    });
+
+    var seg = $('[data-seg]');
+    if (seg) seg.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      mode = b.getAttribute('data-mode');
+      $$('button', seg).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      var addr = $('[data-addr]'); if (addr) addr.hidden = mode !== 'delivery';
+    });
+
+    var sel = $('[data-branch]');
+    if (sel) sel.innerHTML = Z.branches.map(function (b) { return '<option>' + b.name + '</option>'; }).join('');
+
+    var form = $('[data-form]');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var err = $('[data-err]');
+      var name = $('#f-name').value.trim(), phone = $('#f-phone').value.trim();
+      var addr = mode === 'delivery' ? $('#f-addr').value.trim() : '';
+      if (readCart().length === 0) { err.textContent = 'ضيف صنف واحد على الأقل الأول.'; return; }
+      if (name.length < 3) { err.textContent = 'اكتب اسمك بالكامل.'; return; }
+      if (!/^0?1[0-9]{9}$/.test(phone.replace(/\s|-/g, ''))) { err.textContent = 'رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01.'; return; }
+      if (mode === 'delivery' && addr.length < 8) { err.textContent = 'اكتب العنوان بالتفصيل عشان الطلب يوصل.'; return; }
+      err.textContent = '';
+      var lines = readCart().map(function (x) {
+        var it = itemBySlug(x.slug);
+        return '• ' + it.name + ' — ' + Z.sizes[x.size].label + ' × ' + x.qty + ' = ' + (it.prices[x.size] * x.qty) + ' ج';
+      }).join('\n');
+      var msg = 'طلب زعرب للكنافة النابلسية\n' + lines + '\n\nالإجمالي: ' + cartTotal() + ' ج' +
+        '\n' + (mode === 'delivery' ? 'توصيل' : 'استلام من الفرع') +
+        '\nالاسم: ' + name + '\nالموبايل: ' + phone +
+        '\nالفرع: ' + ($('[data-branch]').value || '') +
+        (addr ? '\nالعنوان: ' + addr : '') +
+        ($('#f-notes').value.trim() ? '\nملاحظات: ' + $('#f-notes').value.trim() : '') +
+        '\nالدفع: كاش عند الاستلام';
+      window.open('https://wa.me/' + Z.phoneIntl + '?text=' + encodeURIComponent(msg), '_blank');
+    });
+
+    render();
+    paint();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    renderMenu(); hero(); items(); order(); paint();
+  });
+})();
+
+/* الراوتر */
+(function(){
+  var views={home:'view-home',items:'view-items',order:'view-order'};
+  function go(){
+    var k=(location.hash||'#home').replace('#','');
+    if(!views[k]) k='home';
+    Object.keys(views).forEach(function(id){ document.getElementById(views[id]).classList.toggle('active', id===k); });
+    var bar=document.querySelector('[data-cartbar]');
+    if(bar) bar.style.display = (k==='items') ? '' : 'none';
+    var f=document.querySelector('.float');
+    if(f) f.style.display = (k==='home') ? '' : 'none';
+    window.scrollTo(0,0);
+    window.dispatchEvent(new Event('resize'));
+  }
+  window.addEventListener('hashchange',go);
+  go();
+})();
+</script>
+</body>
+</html>
