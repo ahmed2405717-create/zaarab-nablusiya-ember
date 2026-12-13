@@ -43,7 +43,7 @@ h1,h2,h3,.disp{font-family:'Aref Ruqaa','Almarai',serif;font-weight:700;line-hei
 .pin{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 50% at 50% 45%,#1B0F08 0%,var(--bg) 70%)}
 .stage{position:absolute;inset:0;display:grid;place-items:center;perspective:1200px}
 .layer{position:absolute;inset:0;display:grid;place-items:center;will-change:transform,opacity;transform-style:preserve-3d}
-.tray img,.cheese img{width:min(78vmin,660px);height:min(78vmin,660px);object-fit:cover;border-radius:50%;
+.tray img,.cheese img{width:min(118vmin,980px);height:min(118vmin,980px);object-fit:cover;border-radius:50%;
   box-shadow:0 40px 90px rgba(0,0,0,.75),0 0 0 1px rgba(216,166,87,.25) inset}
 .tray{transform-origin:34% 28%}
 .cheese{mix-blend-mode:soft-light;opacity:.35;filter:saturate(1.15) contrast(1.05) blur(6px)}
@@ -417,7 +417,7 @@ window.ZAARAB = {
       /* beat 3 — burst: .72 → 1 */
       var t3 = clamp((p - .72) / .28, 0, 1);
 
-      var scale = lerp(2.55, 1, t1);
+      var scale = lerp(2.15, 1, t1);
       var tx = lerp(16, 0, t1), ty = lerp(13, 0, t1);
       var lift = -4 * t2, pull = lerp(1, .88, t2);
 
